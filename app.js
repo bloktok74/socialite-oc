@@ -7,9 +7,9 @@ const menu = document.querySelector('.menu');
 const tiers = ['Individual', 'Company', 'Premiere'];
 const regions = ['Los Angeles', 'Orange County', 'Inland Empire'];
 const events = [
-  { id:'rooftop', name:'The Poolside Social', date:'Jan 28', city:regions[0], venue:'West Hollywood', image:'pool.webp', seats:18, copy:'Golden-hour conversation, a welcome toast and curated introductions by the pool.', dress:'Cocktail attire' },
-  { id:'founders', name:'Founders & Friends', date:'Feb 11', city:regions[1], venue:'Newport Beach', image:'dinner.webp', seats:12, copy:'An intimate evening for founders, operators and the people building alongside them.', dress:'Business casual' },
-  { id:'afterhours', name:'After Hours', date:'Feb 25', city:regions[2], venue:'Riverside', image:'coast.webp', seats:24, copy:'Meet local professionals over drinks and small plates, with space for genuine conversation.', dress:'Smart casual' }
+  { id:'rooftop', name:'Leadership Speaker Series', date:'Jan 28', city:regions[0], venue:'West Hollywood', image:'speaker.webp', seats:18, copy:'A keynote on leading growing teams, followed by audience questions and introductions.', dress:'Business professional' },
+  { id:'founders', name:'Founders Coffee Exchange', date:'Feb 11', city:regions[1], venue:'Newport Beach', image:'network.webp', seats:12, copy:'A morning roundtable for founders, operators and the people building alongside them.', dress:'Business casual' },
+  { id:'afterhours', name:'After Hours', date:'Feb 25', city:regions[2], venue:'Riverside', image:'reception.webp', seats:24, copy:'Meet local professionals over drinks and small plates, with space for genuine conversation.', dress:'Business casual' }
 ];
 const members = [
   ['Alexandra Reyes','Partnerships · Los Angeles'],
@@ -78,17 +78,17 @@ function faq(questions) {
 }
 function home() {
   return `<section class="hero"><div class="wrap">
-    <span class="eyebrow">The Southern California social club</span>
-    <h1>See you<br><i>by the sea.</i></h1>
-    <p>Come for a drink on the terrace. Leave with someone to call for your next big idea.</p>
+    <span class="eyebrow">A corporate social club in Southern California</span>
+    <h1>Meet the people<br><i>behind the ideas.</i></h1>
+    <p>Hear from business leaders, exchange ideas over coffee and meet fellow professionals at evening receptions across Southern California.</p>
     <div class="actions">${link('events','Explore events','button gold')}${link('membership','Discover membership','button outline')}</div>
-    </div><img class="coastal" src="assets/coast.webp" alt="Friends gathering by the harbor"><div class="hero-caption">Los Angeles &nbsp; ✳ &nbsp; Orange County &nbsp; ✳ &nbsp; Inland Empire</div>
+    </div><img class="coastal" src="assets/speaker.webp" alt="Keynote speaker addressing business leaders"><div class="hero-caption">Los Angeles &nbsp; ✳ &nbsp; Orange County &nbsp; ✳ &nbsp; Inland Empire</div>
   </section>
   <section class="block"><div class="wrap"><div class="section-head">${title('The calendar','On the social calendar')}${link('events','View all events','text-link')}</div>${eventCards(events)}</div></section>
-  <section class="block dark"><div class="wrap split">${photo('coast.webp','Guests at a coastal reception')}
+  <section class="block dark"><div class="wrap split">${photo('reception.webp','Professionals at an evening reception')}
   <div>${title('Membership','Beyond the first hello.')}<p>Every event is a chance to meet someone new. Membership gives you the introductions, directory and private community to take it further.</p><div class="actions">${link('membership','Explore memberships','button gold')}${link('members','Preview the Member Lounge','button outline')}</div></div>
   </div></section>
-  <section class="block band"><div class="wrap split"><div>${title('Giving Back','Around our table.')}<p>A portion of event proceeds supports local causes. See how members and partners can give back across Southern California.</p>${link('giving','Explore Giving Back','text-link')}</div>${photo('dinner.webp','A courtyard dinner')}</div></section>`;
+  <section class="block band"><div class="wrap split"><div>${title('Giving Back','Around our table.')}<p>A portion of event proceeds supports local causes. See how members and partners can give back across Southern California.</p>${link('giving','Explore Giving Back','text-link')}</div>${photo('network.webp','Networking over coffee')}</div></section>`;
 }
 function eventPage(event) {
   const reserved = saved.reservations.includes(event.id);
@@ -105,7 +105,7 @@ function renderLounge() {
   const views = {
     Overview: `<div class="stack"><div class="panel"><h2>Upcoming RSVPs</h2>${reservations.length ? reservations.map(event => row(event.name,event.date + ' · ' + event.venue, action('reserve','View RSVP','button soft',event.id))).join('') : '<p>Your reservations appear here.</p>'}${link('events','Browse events','text-link')}</div><div class="panel"><h3>The Socialite Heartbeat</h3><p>Continue the conversation in member channels for local events and professional interests.</p>${action('community','Preview community','button soft')}</div></div>`,
     Directory: `<div class="panel stack"><h2>Member directory</h2><label>Find a member<input id="directory-search" type="search" placeholder="Name, industry or city"></label><div class="list" id="directory-results">${members.map(([name,detail])=>row(name,detail)).join('')}</div></div>`,
-    Matches: `<div class="panel stack"><h2>The Socialite Match</h2><p>Sample pre-event introductions for The Poolside Social.</p>${members.map(([name],index)=>row(name,matchReasons[index])).join('')}</div>`,
+    Matches: `<div class="panel stack"><h2>The Socialite Match</h2><p>Sample pre-event introductions for Leadership Speaker Series.</p>${members.map(([name],index)=>row(name,matchReasons[index])).join('')}</div>`,
     Ledger: `<div class="panel stack"><h2>Social Capital Ledger</h2><p>Record introductions, referrals and outcomes from your events.</p>${saved.ledger.map(entry => row(escape(entry.name),escape(entry.kind))).join('')}<form id="ledger"><label>Connection<input name="name" required maxlength="90"></label><label>Outcome<select name="kind"><option>Introduction</option><option>Referral</option><option>Deal</option></select></label><div><button class="button">Save outcome</button></div></form></div>`,
     Perks: `<div class="panel stack"><h2>Venue privileges</h2><p>Sample partner perks across the network.</p>${perkList.map(perk=>row(perk,'Illustrative partner benefit')).join('')}</div>`
   };
@@ -126,12 +126,12 @@ function join() {
 }
 const pages = {
   home,
-  events: () => intro('The calendar','Make an evening of it.','Example events across Los Angeles, Orange County and the Inland Empire.') + content(choices(['All',...regions],region,'event-region') + eventCards(events.filter(event=>region==='All'||event.city===region))),
+  events: () => intro('The calendar','Upcoming events.','Example events across Los Angeles, Orange County and the Inland Empire.') + content(choices(['All',...regions],region,'event-region') + eventCards(events.filter(event=>region==='All'||event.city===region))),
   membership: () => intro('Membership','Find your place in the room.','Three ways to become part of a year-round network.') + content(tierCards()) +
     `<section class="block band"><div class="wrap split"><div>${title('Member experience','The room stays open.')}<p>Carry your membership card, meet your next connection and keep your event plans in one place.</p>${link('members','Preview the Member Lounge','text-link')}</div><div>${faq([['Which tier fits me?','Choose Individual for yourself, Company for multiple team seats, or request consideration for Premiere.'],['How do I check in?','Show your event ticket or digital membership card at the door.']])}</div></div></section>`,
-  'our-story': () => intro('Our story','Network. Connect. Socialize.','The Socialite Network brings like-minded professionals together at Southern California venues.') + content(`<div class="split">${photo('coast.webp','Harbor gathering')}<div>${title('Southern California','Make the introduction matter.')}<p>From rooftop receptions to intimate dinners, our events make it easier to meet people who share your interests and ambitions.</p><p>Connect with the community between gatherings and support local causes through the events you attend.</p>${link('events','Explore events')}</div></div>`),
+  'our-story': () => intro('Our story','Network. Connect. Socialize.','The Socialite Network brings like-minded professionals together at Southern California venues.') + content(`<div class="split">${photo('reception.webp','Business reception')}<div>${title('Southern California','Make the introduction matter.')}<p>From keynote talks to business mixers, our events make it easier to meet people who share your interests and ambitions.</p><p>Connect with the community between gatherings and support local causes through the events you attend.</p>${link('events','Explore events')}</div></div>`),
   partners: () => intro('Partners & sponsors','Take your place in the room.','Meet a regional professional audience through event booths, naming opportunities and annual partnerships.') + content(`<div class="cards">${['Event booth','Event naming','Annual partner'].map((name,index)=>`<article class="card"><div class="card-info"><h3>${name}</h3><p>${['Meet attendees face to face.','Bring your brand into a signature evening.','Be part of the network throughout the year.'][index]}</p>${action('partner','Partner enquiry','button soft',name)}</div></article>`).join('')}</div><div class="panel" style="margin-top:20px"><h3>Sponsor ROI Studio</h3><p>Preview badge-scan lead capture and a sponsor’s post-event report.</p>${action('sponsor-report','View sample report','button')}</div>`),
-  giving: () => intro('Giving Back','Make an impact together.','A portion of event proceeds supports local causes. The Giving Counter shows how that impact adds up.') + content(`<div class="split"><div class="panel"><span class="eyebrow">Sample Giving Counter</span><h2>Community impact</h2><div class="stats"><div><strong>3</strong>Events</div><div><strong>2</strong>Example causes</div><div><strong>24</strong>Contributors</div></div></div>${photo('dinner.webp','Guests at a community reception')}</div>`),
+  giving: () => intro('Giving Back','Make an impact together.','A portion of event proceeds supports local causes. The Giving Counter shows how that impact adds up.') + content(`<div class="split"><div class="panel"><span class="eyebrow">Sample Giving Counter</span><h2>Community impact</h2><div class="stats"><div><strong>3</strong>Events</div><div><strong>2</strong>Example causes</div><div><strong>24</strong>Contributors</div></div></div>${photo('network.webp','Guests at a community reception')}</div>`),
   journal: () => intro('Journal & Socialite TV','See the room before you arrive.','Event recaps, galleries and a place for press and member stories.') + content(`<div class="cards">${events.map(event=>`<article class="card">${photo(event.image,'Socialite event concept')}<div class="card-info"><span class="meta">Sample gallery</span><h3>${event.name}</h3><p>${event.city}</p>${action('gallery','View gallery','button soft',event.id)}</div></article>`).join('')}</div><div class="panel" style="margin-top:20px"><h3>Press room</h3><p>For press and media enquiries, contact the Concierge.</p>${link('concierge','Contact the Concierge','text-link')}</div>`),
   shop: () => intro('The Socialite Shop','Bring someone along.','Preview guest passes, gift memberships and event bundles.') + content(`<div class="cards">${products.map(([name,details],index)=>`<article class="card"><div class="card-info"><h3>${name}</h3><p>${details}</p>${action('add','Add to demo basket','button soft',index)}</div></article>`).join('')}</div><div style="margin-top:24px">${action('basket','View demo basket (' + saved.basket.length + ')')}</div>`),
   members: renderLounge,
@@ -195,7 +195,7 @@ document.addEventListener('click', event => {
   if (name === 'checkout') showDialog('<h2>Checkout preview</h2><p>A production checkout would create the order through WooCommerce. This mockup collects no payment details.</p>');
   if (name === 'gallery' && item) showDialog(`<h2>${item.name}</h2>${photo(item.image,'Illustrative event photo')}<p>Concept imagery for the event gallery.</p>`);
   if (name === 'partner') showDialog(`<h2>${escape(id)}</h2><form id="partner-form"><label>Company<input required name="company"></label><label>Work email<input required type="email" name="email"></label><button class="button">Preview enquiry</button><p class="form-note">Demo only. No information will be sent.</p></form>`);
-  if (name === 'sponsor-report') showDialog('<h2>Sponsor ROI Studio</h2><p>Sample report for The Poolside Social.</p><div class="stats"><div><strong>24</strong>Badge scans</div><div><strong>19</strong>Unique leads</div><div><strong>8</strong>Follow-ups</div></div>');
+  if (name === 'sponsor-report') showDialog('<h2>Sponsor ROI Studio</h2><p>Sample report for Leadership Speaker Series.</p><div class="stats"><div><strong>24</strong>Badge scans</div><div><strong>19</strong>Unique leads</div><div><strong>8</strong>Follow-ups</div></div>');
   if (name === 'wallet') showDialog('<h2>Digital member card</h2><div class="wallet"><span class="logo">THE SOCIALITE NETWORK</span><strong>Taylor Morgan</strong><p>Individual · Sample pass</p></div><p>Apple Wallet and Google Wallet delivery are represented in this preview.</p>');
   if (name === 'billing') showDialog('<h2>Membership settings</h2><p>Individual membership · Sample account</p><p>The live Member Lounge would show renewal and billing preferences here.</p>');
   if (name === 'community') showDialog('<h2>The Socialite Heartbeat</h2><div class="list">' + ['Event conversations','Los Angeles introductions','Orange County founders'].map(channel=>row(channel,'Sample member channel')).join('') + '</div>');
@@ -225,3 +225,4 @@ document.addEventListener('submit', event => {
   }
 });
 navigate();
+
